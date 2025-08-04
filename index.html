@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>tutorial</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #f7f7f7;
+    }
+
+    .slider-container {
+      max-width: 360px;
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .step-indicator {
+      text-align: center;
+      background: #6c63ff;
+      color: #fff;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 12px 0;
+      border-bottom: 2px solid #5148cc;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+    }
+
+    .slide.active {
+      display: block;
+      animation: fade 0.4s ease-in-out;
+    }
+
+    @keyframes fade {
+      from { opacity: 0.5; }
+      to { opacity: 1; }
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px;
+      background: #fff;
+      border-top: 1px solid #ddd;
+    }
+
+    .buttons button {
+      flex: 1;
+      padding: 12px;
+      margin: 0 5px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      background: #6c63ff;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .buttons button:hover {
+      background: #5148cc;
+    }
+  </style>
+</head>
+<body>
+
+<div class="slider-container">
+  <div class="step-indicator" id="step">Step 1</div>
+
+  <div id="slides-container"></div>
+
+  <div class="buttons">
+    <button onclick="prevSlide()">⬅ Kembali</button>
+    <button onclick="nextSlide()">Lanjut ➡</button>
+  </div>
+</div>
+
+<script>
+  const slideContainer = document.getElementById('slides-container');
+  const stepText = document.getElementById("step");
+
+  const fotoLinks = [
+    // 25 foto gabungan semua
+    "https://f.top4top.io/p_3486ijji00.jpg",
+    "https://g.top4top.io/p_3486m0yh90.jpg",
+    "https://h.top4top.io/p_34861cmes1.jpg",
+    "https://i.top4top.io/p_348650ae32.jpg",
+    "https://j.top4top.io/p_3486c4bpu3.jpg",
+    "https://j.top4top.io/p_3486w1uby0.jpg",
+    "https://k.top4top.io/p_3486o05m31.jpg",
+    "https://l.top4top.io/p_3486nwy582.jpg",
+    "https://a.top4top.io/p_3486gw84b3.jpg",
+    "https://c.top4top.io/p_3486bbmux8.jpg",
+    "https://d.top4top.io/p_3486jfk6u9.jpg",
+    "https://b.top4top.io/p_34869tn230.jpg",
+    "https://c.top4top.io/p_3486kz5ud1.jpg",
+    "https://d.top4top.io/p_3486cv2om2.jpg",
+    "https://e.top4top.io/p_3486nsa8d3.jpg",
+    "https://f.top4top.io/p_3486y2fgf4.jpg",
+    "https://g.top4top.io/p_34868c7qt5.jpg",
+    "https://h.top4top.io/p_3486mrxug6.jpg",
+    "https://i.top4top.io/p_34868m3u57.jpg",
+    "https://j.top4top.io/p_34862w2j98.jpg",
+    "https://k.top4top.io/p_3486jdkxj9.jpg",
+    "https://i.top4top.io/p_348678ck20.jpg",
+    "https://j.top4top.io/p_3486tlqv91.jpg",
+    "https://k.top4top.io/p_3486wt1nn2.jpg",
+    "https://l.top4top.io/p_3486chqxh3.jpg"
+  ];
+
+  let currentSlide = 0;
+
+  fotoLinks.forEach((link, i) => {
+    const img = document.createElement("img");
+    img.src = link;
+    img.classList.add("slide");
+    if (i === 0) img.classList.add("active");
+    slideContainer.appendChild(img);
+  });
+
+  const slides = document.querySelectorAll(".slide");
+
+  function showSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === index);
+    });
+    stepText.textContent = `Step ${index + 1}`;
+  }
+
+  function nextSlide() {
+    currentSlide = (currentSlide + 1) % slides.length;
+    showSlide(currentSlide);
+  }
+
+  function prevSlide() {
+    currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+    showSlide(currentSlide);
+  }
+</script>
+
+</body>
+</html>
